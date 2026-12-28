@@ -23,8 +23,9 @@ def _normalize_value(value: Any) -> Any:
 def _extract_headers(segment: List[Dict[str, Any]]) -> List[str]:
     """Extract headers from table segment or generate column numbers."""
     max_cols = max(
-        len(row['tr']) for row in segment
-        if _is_table_row(row) and isinstance(row['tr'], dict)
+        (len(row['tr']) for row in segment
+         if _is_table_row(row) and isinstance(row['tr'], dict)),
+        default=0,
     )
 
     # Find first row (header candidates)
