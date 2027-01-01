@@ -13,8 +13,8 @@ def transpose_table_data(data: Dict[str, List[Any]]) -> List[Dict[str, Any]]:
     if not data:
         return []
 
-    # Get number of rows from length of any column
-    num_rows = len(next(iter(data.values())))
+    # Shorter columns are padded with None below.
+    num_rows = max(len(column) for column in data.values())
 
     # Create list of row dictionaries
     rows = []
