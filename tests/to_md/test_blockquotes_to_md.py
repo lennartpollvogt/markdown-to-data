@@ -20,6 +20,15 @@ def test_multiline_blockquote():
     expected = "> First line\n> Second line\n> Third line"
     assert blockquote_data_to_md(data) == expected
 
+def test_multiline_content_with_paragraphs():
+    data = {'blockquote': [{
+        'content': 'Start\n\nNext',
+        'items': [{'content': 'Nested\r\n\r\nStill nested', 'items': []}]
+    }]}
+    assert blockquote_data_to_md(data) == (
+        "> Start\n> \n> Next\n>> Nested\n>> \n>> Still nested"
+    )
+
 def test_nested_blockquote():
     data = {
         'blockquote': [
