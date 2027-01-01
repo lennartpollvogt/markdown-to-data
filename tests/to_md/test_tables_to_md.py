@@ -34,6 +34,15 @@ def test_complex_sales_table():
     )
     assert table_data_to_md(data) == expected
 
+def test_first_column_does_not_limit_rows():
+    data = {'table': {'A': [], 'B': [1, 2]}}
+    assert table_data_to_md(data) == (
+        "| A    | B |\n"
+        "|------|---|\n"
+        "| None | 1 |\n"
+        "| None | 2 |"
+    )
+
 def test_empty_table():
     data = {'table': {}}
     assert table_data_to_md(data) == ''
