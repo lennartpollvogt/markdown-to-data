@@ -19,7 +19,8 @@ def process_blockquote_item(item: BlockquoteItem, level: int = 1) -> List[str]:
     prefix = '>' * level + ' '
 
     # Add the current item's content
-    result.append(f"{prefix}{item['content']}")
+    content = item['content'].replace('\r\n', '\n').replace('\r', '\n')
+    result.extend(prefix + line for line in content.split('\n'))
 
     # Process nested items if any
     for nested_item in item['items']:
